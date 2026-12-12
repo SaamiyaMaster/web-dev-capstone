@@ -84,12 +84,11 @@ const cart = {
       this.items.push ({
         id: product.id,
         name: product.name,
-        price: this.effectivePrice(product),
+        price: effectivePrice(product),
         quantity: 1,
       });
     }
     this.render();
-    // TODO: your code here
   },
 
   /**
