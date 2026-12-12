@@ -31,6 +31,8 @@ const demoOverrides = {
   4: { inStock: false },
   7: { onSale: true, salePrice: 15.99 },
   14: { inStock: false },
+  19: {onSale: true, salePrice: 5.99},
+  24: {inStock: false},
 };
 
 let products = [];           // the fetched + merged catalog lives here once loaded
