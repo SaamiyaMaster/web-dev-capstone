@@ -1,3 +1,4 @@
+// Saamiya Master — Final (Capstone) Lab Project
 /* =========================================================================
    Mini Store — STARTER FILES
    Web Development I — Capstone Project
@@ -74,6 +75,20 @@ const cart = {
    * of this exact find-or-push pattern, applied to a different scenario.
    */
   addItem(product) {
+    // constant is declared 
+    const existingitem = this.items.find(i => i.id === product.id);
+
+    if (existingitem) {
+      existingitem.quantity += 1;
+    } else {
+      this.items.push ({
+        id: product.id,
+        name: product.name,
+        price: this.effectivePrice(product),
+        quantity: 1,
+      });
+    }
+    this.render();
     // TODO: your code here
   },
 
