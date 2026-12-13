@@ -28,7 +28,7 @@
    top of the real data, using product ids you can see by opening
    https://dummyjson.com/products yourself in a browser tab. */
 const demoOverrides = {
-  1: { onSale: true, salePrice: 89.99 },
+  1: { onSale: true, salePrice: 4.99 },
   4: { inStock: false },
   7: { onSale: true, salePrice: 15.99 },
   14: { inStock: false },
@@ -107,6 +107,18 @@ const cart = {
    */
   decreaseItem(id) {
     // TODO: your code here
+    const item = this.items.find(i => i.id === product.id);
+
+    if (!item) {
+      console.warn(`item not found in cart`);
+      return;
+    } 
+    item.quantity -= 1;
+
+    if (item.quantity <= 0) {
+      this.items = this.items.filter(i => i.id !== id);
+    }
+    this.render();
   },
 
   /**
@@ -116,6 +128,8 @@ const cart = {
    * without the matching id, plus a call to `this.render()`.
    */
   removeItem(id) {
+    this.items = this.items.filter(i => i.id !== id);
+    this.render();
     // TODO: your code here
   },
 
