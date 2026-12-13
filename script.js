@@ -107,7 +107,7 @@ const cart = {
    */
   decreaseItem(id) {
     // TODO: your code here
-    const item = this.items.find(i => i.id === product.id);
+    const item = this.items.find(i => i.id === id);
 
     if (!item) {
       console.warn(`item not found in cart`);
@@ -144,7 +144,7 @@ const cart = {
    */
   getTotal() {
     // TODO: replace this line
-    return 0;
+    return this.items.reduce((sum,i) => sum +i.price * i.quantity, 0);
   },
 
   /**
@@ -158,7 +158,7 @@ const cart = {
    */
   getItemCount() {
     // TODO: replace this line
-    return 0;
+    return this.items.reduce((sum,i) => sum + i.quantity, 0);
   },
 
   // Provided for you — this turns your `items` array into the actual HTML
