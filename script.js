@@ -439,13 +439,19 @@ checkoutForm.addEventListener("submit", (event) => {
   //          $Y has been placed." Set checkoutMessage.className to
   //          "checkout-message checkout-success".
 
-  const total = cart.getTotal();
-  const count = cart.getItemCount();
-  checkoutMessage.textContent = "Thank you for placing your order! You have a ${count} item(s). Your total is $${total.toFixed(2)}! Order has been placed!";
-  checkoutMessage.className = "checkout-message checkout-success";
+const total = Number(cart.getTotal());
+const count = Number(cart.getItemCount());
+
+checkoutMessage.textContent = `Thank you for placing your order! You have a ${count} item(s). Your total is $${total.toFixed(2)}! Order has been placed!`;
+checkoutMessage.className = "checkout-message checkout-success";
+
   // TODO 6d: Empty the cart (cart.items = []), call cart.render(), and
   //          reset the form (checkoutForm.reset()) so it's ready for a
   //          fresh order next time.
+
+  cart.items = [];
+  cart.render();
+  checkoutForm.reset();
 });
 
 /* ---- Kick things off ----------------------------------------------------- */
