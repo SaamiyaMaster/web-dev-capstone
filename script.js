@@ -184,6 +184,7 @@ const checkoutMessage = document.querySelector("#checkout-message");
    FETCHING REAL PRODUCT DATA — already working, read this to understand it
    ========================================================================= */
 async function loadProducts() {
+  console.log("LOADPRODUCTS CALLED");
   // Step 1: tell the visitor something is happening, and clear old content.
   statusMessage.textContent = "Loading products…";
   productGrid.innerHTML = "";
