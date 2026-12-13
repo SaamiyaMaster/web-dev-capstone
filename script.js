@@ -413,19 +413,36 @@ checkoutForm.addEventListener("submit", (event) => {
   //          empty — add something before checking out." and return early.
   //          Tip: checkoutMessage.className = "checkout-message checkout-error";
   //          adds the red error styling already defined in styles.css.
+    if (cart.items.length === 0) {
 
+      checkoutMessage.textContent = "Cart is empty, add products before clicking check out!";
+      checkoutMessage.className = "checkout-message checkout-error";
+      return;
+
+    }
   // TODO 6b: If the form isn't valid — checkoutForm.checkValidity() returns
   //          true or false — show a validation error message the same way,
   //          and return early. This catches empty required fields and a
   //          malformed email automatically, since the inputs already have
   //          type="email" and required attributes in index.html.
 
+    if (!checkoutForm.checkValidity()) {
+
+      checkoutMessage.textContent = "Fill out every required field with the proper information!";
+      checkoutMessage.className = "Checkout-Error";
+      return;
+
+    }
   // TODO 6c: If we get this far, the order is good. Build a success
   //          message using cart.getTotal() and cart.getItemCount(),
   //          something like: "Thanks! Your order of X item(s) totaling
   //          $Y has been placed." Set checkoutMessage.className to
   //          "checkout-message checkout-success".
 
+  const total = cart.getTotal();
+  const count = cart.getItemCount();
+  checkoutMessage.textContent = "Thank you for placing your order! You have a ${count} item(s). Your total is $${total.toFixed(2)}! Order has been placed!";
+  checkoutMessage.className = "checkout-message checkout-success";
   // TODO 6d: Empty the cart (cart.items = []), call cart.render(), and
   //          reset the form (checkoutForm.reset()) so it's ready for a
   //          fresh order next time.
